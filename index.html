@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SciCal - Scientific Calculator</title>
+
+    <meta name="description" content="SciCal - Advanced Scientific Calculator with scientific functions, matrix support, equation solver and more.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">SciCal</div>
+
+        <div class="header-buttons">
+            <button type="button" id="theme-toggle">🌙</button>
+            <select id="voice-language" aria-label="Voice recognition language">
+                <option value="en-US">English</option>
+                <option value="bn-BD">বাংলা</option>
+            </select>
+            <button type="button" id="voice-btn" aria-pressed="false">🎙 Voice</button>
+            <button type="button" id="header-ac" class="clear-button">AC</button>
+            <button type="button" id="header-del" class="delete-button">DEL</button>
+            <button type="button" id="history-btn">History</button>
+        </div>
+
+        <p id="voice-status" class="voice-status" aria-live="polite"></p>
+
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+
+        <ul>
+
+            <li>
+                <button type="button" id="equation-btn">
+                    Equation Solver
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="matrix-btn">
+                    Matrix
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="statistics-btn">
+                    Statistics
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="programmer-btn">
+                    Programmer Mode
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="conversion-btn">
+                    Conversions
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="scientificplus-btn">
+                    Scientific+
+                </button>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Scientific+ Panel -->
+    <div id="scientific-panel">
+
+        <h2>Scientific+ Functions</h2>
+
+        <div class="scientific-grid">
+
+            <button type="button">nCr</button>
+            <button type="button">nPr</button>
+            <button type="button">,</button>
+
+            <button type="button">10ˣ</button>
+            <button type="button">eˣ</button>
+
+            <button type="button">|x|</button>
+            <button type="button">∛x</button>
+
+            <button type="button">EXP</button>
+            <button type="button">Rand()</button>
+
+            <button type="button">Round()</button>
+            <button type="button">Floor()</button>
+
+            <button type="button">Ceil()</button>
+
+        </div>
+
+    </div>
+
+    <!-- Equation Solver Panel -->
+    <section id="equation-panel" aria-label="Equation solver">
+
+        <div class="panel-heading">
+            <h2>Equation Solver</h2>
+            <button type="button" id="equation-close" aria-label="Close equation solver">×</button>
+        </div>
+
+        <p class="panel-help">Enter coefficients for a polynomial equal to zero.</p>
+
+        <label for="equation-degree">Equation type</label>
+        <select id="equation-degree">
+            <option value="1">Linear (ax + b = 0)</option>
+            <option value="2" selected>Quadratic (ax² + bx + c = 0)</option>
+            <option value="3">Cubic (ax³ + bx² + cx + d = 0)</option>
+            <option value="4">4th Degree</option>
+            <option value="5">5th Degree</option>
+        </select>
+
+        <div id="coefficient-inputs" class="coefficient-inputs"></div>
+        <p id="equation-preview" class="equation-preview"></p>
+
+        <button type="button" id="solve-equation-btn" class="solve-equation-btn">Solve Equation</button>
+        <div id="equation-result" class="equation-result" aria-live="polite">Choose an equation type and enter its coefficients.</div>
+
+    </section>
+
+    <!-- Matrix Panel -->
+    <section id="matrix-panel" aria-label="Matrix calculator">
+
+        <div class="panel-heading">
+            <h2>Matrix Calculator</h2>
+            <button type="button" id="matrix-close" aria-label="Close matrix calculator">×</button>
+        </div>
+
+        <p class="panel-help">Set dimensions, enter values, then choose an operation.</p>
+
+        <div class="matrix-size-controls">
+            <div>
+                <label for="matrix-a-rows">Matrix A size</label>
+                <div class="matrix-size-inputs">
+                    <input type="number" id="matrix-a-rows" value="2" min="1" max="6" aria-label="Matrix A rows">
+                    <span>×</span>
+                    <input type="number" id="matrix-a-cols" value="2" min="1" max="6" aria-label="Matrix A columns">
+                </div>
+            </div>
+            <div>
+                <label for="matrix-b-rows">Matrix B size</label>
+                <div class="matrix-size-inputs">
+                    <input type="number" id="matrix-b-rows" value="2" min="1" max="6" aria-label="Matrix B rows">
+                    <span>×</span>
+                    <input type="number" id="matrix-b-cols" value="2" min="1" max="6" aria-label="Matrix B columns">
+                </div>
+            </div>
+        </div>
+
+        <div class="matrix-entry">
+            <h3>Matrix A</h3>
+            <div id="matrix-a-inputs" class="matrix-grid-inputs"></div>
+        </div>
+        <div class="matrix-entry">
+            <h3>Matrix B</h3>
+            <div id="matrix-b-inputs" class="matrix-grid-inputs"></div>
+        </div>
+
+        <div class="matrix-actions">
+            <button type="button" data-matrix-action="add">A + B</button>
+            <button type="button" data-matrix-action="subtract">A − B</button>
+            <button type="button" data-matrix-action="multiply">A × B</button>
+            <button type="button" data-matrix-action="determinant">det(A)</button>
+            <button type="button" data-matrix-action="inverse">A⁻¹</button>
+            <button type="button" data-matrix-action="transpose">Aᵀ</button>
+            <button type="button" data-matrix-action="rank">rank(A)</button>
+            <button type="button" data-matrix-action="identity">Identity</button>
+        </div>
+
+        <div id="matrix-result" class="matrix-result" aria-live="polite">Enter matrix values to begin.</div>
+
+    </section>
+
+    <!-- Statistics Panel -->
+    <section id="statistics-panel" aria-label="Statistics calculator">
+
+        <div class="panel-heading">
+            <h2>Statistics</h2>
+            <button type="button" id="statistics-close" aria-label="Close statistics calculator">×</button>
+        </div>
+
+        <p class="panel-help">Enter numbers separated by commas, spaces, or new lines.</p>
+        <label for="statistics-input">Data set</label>
+        <textarea id="statistics-input" rows="6" placeholder="Example: 2, 5, 7, 8, 9"></textarea>
+        <button type="button" id="calculate-statistics-btn" class="solve-equation-btn">Calculate Statistics</button>
+
+        <p class="statistics-note">Variance and standard deviation use the population formula.</p>
+        <div id="statistics-result" class="statistics-result" aria-live="polite">Enter a data set to begin.</div>
+
+    </section>
+
+    <!-- Programmer Panel -->
+    <section id="programmer-panel" aria-label="Programmer calculator">
+
+        <div class="panel-heading">
+            <h2>Programmer Mode</h2>
+            <button type="button" id="programmer-close" aria-label="Close programmer calculator">×</button>
+        </div>
+
+        <p class="panel-help">Choose the input base, enter integer values, then convert or run a bitwise operation.</p>
+
+        <label for="programmer-base">Input base</label>
+        <select id="programmer-base">
+            <option value="2">Binary (BIN)</option>
+            <option value="10" selected>Decimal (DEC)</option>
+            <option value="8">Octal (OCT)</option>
+            <option value="16">Hexadecimal (HEX)</option>
+        </select>
+
+        <div class="programmer-inputs">
+            <div>
+                <label for="programmer-a">Number A</label>
+                <input type="text" id="programmer-a" inputmode="text" value="0" autocomplete="off">
+            </div>
+            <div>
+                <label for="programmer-b">Number B / shift amount</label>
+                <input type="text" id="programmer-b" inputmode="text" value="0" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="programmer-actions">
+            <button type="button" id="convert-programmer-btn">Convert A</button>
+            <button type="button" data-programmer-action="and">A AND B</button>
+            <button type="button" data-programmer-action="or">A OR B</button>
+            <button type="button" data-programmer-action="xor">A XOR B</button>
+            <button type="button" data-programmer-action="not">NOT A</button>
+            <button type="button" data-programmer-action="left-shift">A &lt;&lt; B</button>
+            <button type="button" data-programmer-action="right-shift">A &gt;&gt; B</button>
+        </div>
+
+        <p class="statistics-note">Bitwise operations use 32-bit signed integers.</p>
+        <div id="programmer-result" class="programmer-result" aria-live="polite">Enter a value to convert it between bases.</div>
+
+    </section>
+
+    <!-- Unit Conversion Panel -->
+    <section id="conversion-panel" aria-label="Unit converter">
+
+        <div class="panel-heading">
+            <h2>Conversions</h2>
+            <button type="button" id="conversion-close" aria-label="Close unit converter">×</button>
+        </div>
+
+        <p class="panel-help">Choose a category and units, then enter a value to convert.</p>
+
+        <div class="conversion-fields">
+            <div>
+                <label for="conversion-category">Category</label>
+                <select id="conversion-category">
+                    <option value="length">Length</option>
+                    <option value="weight">Weight</option>
+                    <option value="temperature">Temperature</option>
+                    <option value="angle">Angle</option>
+                    <option value="time">Time</option>
+                </select>
+            </div>
+            <div>
+                <label for="conversion-value">Value</label>
+                <input type="number" id="conversion-value" value="1" step="any" inputmode="decimal">
+            </div>
+            <div>
+                <label for="conversion-from">From</label>
+                <select id="conversion-from"></select>
+            </div>
+            <div>
+                <label for="conversion-to">To</label>
+                <select id="conversion-to"></select>
+            </div>
+        </div>
+
+        <button type="button" id="convert-unit-btn" class="solve-equation-btn">Convert</button>
+        <div id="conversion-result" class="conversion-result" aria-live="polite">Choose units and enter a value.</div>
+
+    </section>
+
+    <!-- Main Calculator Area -->
+    <main>
+
+        <!-- Display -->
+        <div class="display-container">
+
+            <div id="expression-display">0</div>
+
+            <div id="result-display">
+                0
+            </div>
+
+        </div>
+
+        <!-- Calculator Buttons -->
+        <div class="buttons-container">
+
+            <!-- Top Controls -->
+            <button type="button">SHIFT</button>
+            <button type="button">ALPHA</button>
+            <button type="button">MODE</button>
+            <button type="button">ON</button>
+
+            <!-- Angle -->
+            <button type="button">DEG</button>
+            <button type="button">RAD</button>
+            <button type="button">x²</button>
+            <button type="button">x³</button>
+
+            <!-- Power and Root -->
+            <button type="button">xʸ</button>
+            <button type="button">√</button>
+            <button type="button">ⁿ√x</button>
+            <button type="button">x⁻¹</button>
+
+            <!-- Trigonometry -->
+            <button type="button">sin</button>
+            <button type="button">cos</button>
+            <button type="button">tan</button>
+            <button type="button">log</button>
+
+            <!-- Inverse Trigonometry -->
+            <button type="button">sin⁻¹</button>
+            <button type="button">cos⁻¹</button>
+            <button type="button">tan⁻¹</button>
+            <button type="button">ln</button>
+
+            <!-- Constants -->
+            <button type="button">(</button>
+            <button type="button">)</button>
+            <button type="button">π</button>
+            <button type="button">e</button>
+
+            <!-- Numbers -->
+            <button type="button">7</button>
+            <button type="button">8</button>
+            <button type="button">9</button>
+            <button type="button">/</button>
+
+            <button type="button">4</button>
+            <button type="button">5</button>
+            <button type="button">6</button>
+            <button type="button">*</button>
+
+            <button type="button">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button">-</button>
+
+            <button type="button">0</button>
+            <button type="button">.</button>
+            <button type="button">=</button>
+            <button type="button">+</button>
+
+            <!-- Utilities -->
+            <button type="button" class="clear-button">AC</button>
+            <button type="button" class="delete-button">DEL</button>
+            <button type="button">%</button>
+            <button type="button">!</button>
+
+            <!-- Memory -->
+            <button type="button">ANS</button>
+            <button type="button">M+</button>
+            <button type="button">M-</button>
+            <button type="button">MR</button>
+            <button type="button">MC</button>
+
+            <!-- Casio Display Controls -->
+            <button type="button">ENG</button>
+            <button type="button">FIX</button>
+            <button type="button">SCI</button>
+            <button type="button">NORM</button>
+            <button type="button" class="wide-button">REPLAY</button>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
